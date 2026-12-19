@@ -1,51 +1,108 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>001oh.online</title>
-<meta name="description" content="001oh.online">
-<meta name="theme-color" content="#05070c">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#101316" id="themeColor">
+<title>001Oh.Online · 个人数字游乐场</title>
+<meta name="description" content="001Oh.Online —— 一个可以随意探索的数字角落，收集有趣的实验、奇妙的想法，以及一些不一定有用但值得一试的小玩意。">
 <link rel="canonical" href="https://001oh.online/">
-<link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
-<script>if (location.protocol === 'http:') { location.replace('https://' + location.host + location.pathname + location.search); }</script>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  try {
+    var saved = localStorage.getItem('001oh-theme');
+    var pref = (saved === 'light' || saved === 'dark') ? saved : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    d.setAttribute('data-theme', pref);
+  } catch (e) { d.setAttribute('data-theme', 'dark'); }
+})();
+</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hourglass.css">
 </head>
-<body>
-<div class="bg" aria-hidden="true"><div class="grid"></div><div class="orb orb-a"></div><div class="orb orb-b"></div></div>
+<body id="top">
+<canvas id="field" class="field" aria-hidden="true"></canvas>
 <div class="page">
-  <header class="nav">
-    <a class="brand" href="./" aria-label="001oh.online">
-      <span class="mark" aria-hidden="true"></span>
-      <b>001oh</b><small>.online</small>
-    </a>
-    <div class="status"><span class="dot"></span><span>ONLINE</span></div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="001Oh.Online 首页">001Oh<span class="brand-dot">.</span><span class="brand-online">Online</span></a>
+      <div class="nav-wrap">
+        <nav aria-label="主导航">
+          <ul class="nav-list">
+            <li><a class="nav-link is-active" href="#top" aria-current="page">首页</a></li>
+            <li><span class="nav-link nav-lock" aria-disabled="true" title="尚未开放">关于<span class="sr-only">（尚未开放）</span></span></li>
+            <li><a class="nav-link" href="#explore">探索</a></li>
+            <li><span class="nav-link nav-lock" aria-disabled="true" title="尚未开放">归档<span class="sr-only">（尚未开放）</span></span></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换到浅色主题" title="切换主题">
+          <span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span>
+          <span class="theme-text" id="themeText">深色</span>
+        </button>
+      </div>
+    </div>
   </header>
   <main>
-    <section class="hero">
-      <p class="eyebrow reveal d1">PERSONAL SPACE<span class="rule"></span>001 / ONLINE</p>
-      <h1 class="reveal d2"><span class="grad">001oh</span><span class="dim">.online</span></h1>
-      <p class="tagline reveal d3">看到变猫娘喵。</p>
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow rise" style="--d: 40ms">PERSONAL DIGITAL PLAYGROUND</p>
+        <h1 id="hero-title" class="rise" style="--d: 120ms">这里是一个可以随意探索的<span class="hl">数字角落</span>。</h1>
+        <p class="hero-sub rise" style="--d: 210ms">这里收集着各种有趣的实验、奇妙的想法，以及一些不一定有用、但值得一试的小玩意。</p>
+        <div class="hero-actions rise" style="--d: 300ms">
+          <a class="btn-primary" href="#explore">开始探索 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="hero-meta rise" style="--d: 390ms" aria-label="站点信息">
+          <li><i class="live-dot" aria-hidden="true"></i>001 / ONLINE</li>
+          <li>EST. 2026</li>
+          <li>ALWAYS CURIOUS</li>
+        </ul>
+      </div>
+      <div class="stage rise" style="--d: 240ms" aria-hidden="true">
+        <span class="ring ring-1"></span><span class="ring ring-2"></span><span class="ring ring-3"></span>
+        <span class="stage-core"></span>
+        <span class="sat sat-1"></span><span class="sat sat-2"></span><span class="sat sat-3"></span>
+      </div>
     </section>
-    <section id="modules" class="modules">
-      <p class="section-head">INDEX / MODULES</p>
-      <div class="cards">
-        <a class="card reveal d4" href="https://001Oh.github.io/001oh-mirror/" target="_blank" rel="noopener">
-          <span class="idx">01 / MIRROR</span>
-          <h2>镜像入口</h2>
-          <p>备用访问地址。</p>
-          <span class="go">打开镜像 <span>↗</span></span>
-        </a>
-        <a class="card reveal d5" href="https://github.com/001Oh/001oh-site" target="_blank" rel="noopener">
-          <span class="idx">02 / ABOUT</span>
-          <h2>关于本站</h2>
-          <p>静态托管于 GitHub Pages。</p>
-          <span class="go">GitHub 仓库 <span>↗</span></span>
-        </a>
+    <section id="time-device" class="hourglass" aria-labelledby="hourglass-title">
+      <div class="shell">
+        <div class="hourglass-head reveal-scroll">
+          <p class="kicker"><span class="bar"></span>时间装置 / HOURGLASS CLOCK</p>
+          <h2 id="hourglass-title">沙漏时钟</h2>
+        </div>
+        <div class="hourglass-stage reveal-scroll">
+          <canvas id="hourglassCanvas" class="hourglass-canvas" width="500" height="490" role="img" aria-label="动态沙漏时钟"></canvas>
+        </div>
+      </div>
+    </section>
+    <section id="explore" class="explore" aria-labelledby="explore-title">
+      <div class="shell">
+        <div class="section-head reveal-scroll">
+          <p class="kicker"><span class="bar"></span>探索 / EXPLORE</p>
+          <h2 id="explore-title">这里还有更多值得探索的东西。</h2>
+          <p class="section-lead">空间还在慢慢搭建。第一间游戏厅已经开放，其他角落还在准备中。</p>
+        </div>
+        <div class="soon-grid reveal-scroll">
+          <a class="soon-card is-open" href="games/index.html"><div class="soon-top"><span class="soon-mark"><i></i></span><span class="soon-pill is-open">已开放</span></div><h3>小游戏</h3><p>2048、贪吃蛇、猫猫翻牌，随时来一局。</p><span class="soon-num" aria-hidden="true">01 · 进入 →</span></a>
+          <article class="soon-card"><div class="soon-top"><span class="soon-mark"><i></i></span><span class="soon-pill">尚未开放</span></div><h3>网页实验</h3><p>在浏览器里尝试的新鲜交互与想法。</p><span class="soon-num" aria-hidden="true">02</span></article>
+          <article class="soon-card"><div class="soon-top"><span class="soon-mark"><i></i></span><span class="soon-pill">尚未开放</span></div><h3>趣味工具</h3><p>不一定有用，但可能有趣的小工具。</p><span class="soon-num" aria-hidden="true">03</span></article>
+        </div>
       </div>
     </section>
   </main>
-  <footer><span>© 2026 001oh.online</span><span>HTTPS · GITHUB PAGES</span></footer>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <p class="footer-brand">001Oh.Online</p>
+        <p class="footer-note">互联网中的一个小角落。<span class="footer-tag">BUILT WITH CURIOSITY.</span></p>
+      </div>
+      <p class="footer-copy">© 2026 001Oh.Online</p>
+    </div>
+  </footer>
 </div>
+<script src="main.js" defer></script>
+<script src="hourglass.js" defer></script>
 </body>
 </html>
