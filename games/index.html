@@ -4,260 +4,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>小游戏 · 001oh.online</title>
+<meta name="description" content="001oh.online 小游戏：2048、贪吃蛇、猫猫翻牌，纯前端运行。">
+<meta name="theme-color" content="#05070c">
 <link rel="canonical" href="https://001oh.online/games/">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="games.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
-<style>
-  :root {
-    --bg: #0b0f14;
-    --panel: #121821;
-    --panel2: #0e141d;
-    --line: #1f2a36;
-    --text: #e6edf3;
-    --muted: #8b98a5;
-    --accent: #4da3ff;
-    --mint: #20c997;
-    --pink: #ff78b7;
-    --violet: #7c5cff;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-    background:
-      radial-gradient(900px 480px at 10% -10%, rgba(77,163,255,.16), transparent 60%),
-      radial-gradient(700px 420px at 100% 5%, rgba(255,120,183,.10), transparent 60%),
-      radial-gradient(700px 420px at 90% 110%, rgba(32,201,151,.10), transparent 60%),
-      var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 22px 18px 46px;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .top {
-    max-width: 780px;
-    margin: 0 auto 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .brand { font-weight: 700; letter-spacing: -.01em; color: var(--text); font-size: 17px; }
-  .brand span { color: var(--accent); }
-  .home { font-size: 13px; color: var(--muted); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
-  .home:hover { color: var(--text); text-decoration: none; border-color: #33475c; }
-  .wrap { max-width: 780px; margin: 0 auto; }
-  .hero { text-align: center; margin-bottom: 20px; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12px; letter-spacing: .1em; color: var(--muted);
-    border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
-  }
-  .hero h1 { font-size: clamp(26px, 5vw, 36px); font-weight: 680; letter-spacing: -.02em; margin-top: 14px; }
-  .hero h1 span { color: var(--pink); }
-  .hero p { color: var(--muted); font-size: 14px; line-height: 1.7; margin-top: 8px; }
-  .tabs {
-    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
-    margin: 18px 0 14px;
-  }
-  .tab {
-    font: inherit; font-size: 14px; font-weight: 600;
-    color: var(--muted); background: rgba(18,24,33,.8);
-    border: 1px solid var(--line); border-radius: 12px;
-    padding: 10px 18px; cursor: pointer;
-    transition: all .15s ease;
-  }
-  .tab:hover { color: var(--text); border-color: #33475c; }
-  .tab.active {
-    color: #fff; border-color: transparent;
-    background: linear-gradient(135deg, #4da3ff, #7c5cff);
-    box-shadow: 0 8px 22px rgba(77,163,255,.25);
-  }
-  .panel {
-    background: rgba(18,24,33,.86);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: 0 24px 70px rgba(0,0,0,.38);
-  }
-  .game { display: none; }
-  .game.active { display: block; animation: fadeUp .22s ease; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .panel-head {
-    display: flex; align-items: flex-start; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
-  }
-  .panel-head h2 { font-size: 20px; font-weight: 680; }
-  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.5; }
-  .scores { display: flex; gap: 8px; }
-  .score {
-    min-width: 74px; text-align: center;
-    background: var(--panel2); border: 1px solid var(--line);
-    border-radius: 12px; padding: 7px 10px;
-  }
-  .score span { display: block; font-size: 11px; color: var(--muted); }
-  .score b { display: block; font-size: 18px; margin-top: 2px; color: var(--text); font-variant-numeric: tabular-nums; }
-
-  /* 2048 */
-  .board-wrap { position: relative; max-width: 430px; margin: 0 auto; }
-  .board2048 {
-    width: 100%; aspect-ratio: 1 / 1;
-    display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
-    gap: 10px; padding: 10px;
-    background: var(--panel2); border: 1px solid var(--line); border-radius: 16px;
-    touch-action: none; user-select: none; outline: none;
-  }
-  .tile {
-    display: flex; align-items: center; justify-content: center;
-    background: #18222f; border-radius: 10px;
-    font-weight: 800; font-size: clamp(20px, 5.4vw, 34px);
-    color: #cfe3ff; font-variant-numeric: tabular-nums;
-    transition: background .1s ease, color .1s ease;
-  }
-  .tile[data-v="2"] { background: #233243; color: #dce8f5; }
-  .tile[data-v="4"] { background: #29405a; color: #e6f0fb; }
-  .tile[data-v="8"] { background: #2f6ea5; color: #fff; }
-  .tile[data-v="16"] { background: #3a7cc0; color: #fff; }
-  .tile[data-v="32"] { background: #4da3ff; color: #fff; }
-  .tile[data-v="64"] { background: #2fb39a; color: #fff; }
-  .tile[data-v="128"] { background: #20c997; color: #06231b; }
-  .tile[data-v="256"] { background: #f0b429; color: #2b1d00; }
-  .tile[data-v="512"] { background: #f59f00; color: #2b1d00; }
-  .tile[data-v="1024"] { background: #ff78b7; color: #350a20; }
-  .tile[data-v="2048"] { background: #ff4d8d; color: #fff; box-shadow: 0 0 26px rgba(255,77,141,.45); }
-  .tile[data-v="big"] { background: #7c5cff; color: #fff; font-size: clamp(16px, 4.4vw, 28px); }
-  .tile.pop { animation: pop .16s ease; }
-  @keyframes pop { 0% { transform: scale(.72); } 100% { transform: scale(1); } }
-
-  .overlay {
-    position: absolute; inset: 0; z-index: 5;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(8,12,18,.72); backdrop-filter: blur(3px);
-    border-radius: 16px; text-align: center; padding: 18px;
-  }
-  .overlay.hidden { display: none; }
-  .over-box { max-width: 280px; }
-  .over-box h3 { font-size: 21px; margin-bottom: 8px; }
-  .over-box p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
-
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    font: inherit; font-size: 14px; font-weight: 600;
-    padding: 10px 16px; border-radius: 11px; cursor: pointer;
-    border: 1px solid var(--line); color: var(--text); background: #17212e;
-    text-decoration: none; transition: transform .12s ease, border-color .12s ease;
-  }
-  .btn:hover { transform: translateY(-1px); border-color: #33475c; text-decoration: none; }
-  .btn.primary {
-    background: linear-gradient(135deg, #4da3ff, #7c5cff);
-    border-color: transparent; color: #fff;
-    box-shadow: 0 10px 24px rgba(77,163,255,.25);
-  }
-  .btn.ghost { background: transparent; }
-  .tools { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-  .tip { color: var(--muted); font-size: 12px; }
-
-  .dpad {
-    display: grid; grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 44px);
-    gap: 8px; justify-content: center; margin-top: 14px;
-  }
-  .dbtn {
-    font: inherit; font-size: 17px; color: var(--text);
-    background: #17212e; border: 1px solid var(--line); border-radius: 11px;
-    cursor: pointer; user-select: none; touch-action: manipulation;
-  }
-  .dbtn:active { background: #223348; transform: scale(.96); }
-  .d-up { grid-column: 2; grid-row: 1; }
-  .d-left { grid-column: 1; grid-row: 2; }
-  .d-down { grid-column: 2; grid-row: 3; }
-  .d-right { grid-column: 3; grid-row: 2; }
-
-  /* Snake */
-  .canvas-wrap { position: relative; width: 100%; max-width: 460px; margin: 0 auto; }
-  #snakeCanvas {
-    display: block; width: 100%; aspect-ratio: 1 / 1;
-    background: #0d141d; border: 1px solid var(--line); border-radius: 16px;
-    touch-action: none;
-  }
-
-  /* Memory */
-  .memory-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-    max-width: 430px; margin: 0 auto;
-  }
-  .mcard {
-    position: relative; aspect-ratio: 1 / 1; padding: 0;
-    background: transparent; border: none; cursor: pointer;
-    perspective: 800px; -webkit-tap-highlight-color: transparent;
-  }
-  .mcard-inner {
-    position: absolute; inset: 0; display: block;
-    transform-style: preserve-3d; transition: transform .34s ease; border-radius: 13px;
-  }
-  .mcard.flipped .mcard-inner, .mcard.matched .mcard-inner { transform: rotateY(180deg); }
-  .mcard-face {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    border-radius: 13px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    font-size: clamp(26px, 7vw, 38px); user-select: none;
-  }
-  .mcard-front {
-    background: linear-gradient(160deg, #172434, #121a25);
-    border: 1px solid var(--line); color: #4da3ff; font-weight: 800; font-size: 22px;
-  }
-  .mcard-back {
-    transform: rotateY(180deg);
-    background: #241a2c; border: 1px solid #3a2a45;
-  }
-  .mcard.matched .mcard-back { border-color: var(--mint); box-shadow: inset 0 0 0 2px rgba(32,201,151,.55); }
-  .mcard:not(.flipped):not(.matched):hover .mcard-inner { transform: translateY(-2px); }
-  .memory-win {
-    margin: 16px auto 0; max-width: 430px; text-align: center;
-    background: rgba(32,201,151,.1); border: 1px solid rgba(32,201,151,.4);
-    color: #9cf0d8; border-radius: 12px; padding: 12px 14px; font-size: 14px;
-  }
-  .memory-win.hidden { display: none; }
-  .memory-win .btn { margin-top: 10px; }
-
-  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 22px; }
-  footer a { color: var(--muted); }
-  @media (max-width: 520px) {
-    body { padding: 14px 12px 36px; }
-    .panel { padding: 16px; border-radius: 16px; }
-    .score { min-width: 64px; }
-    .board2048 { gap: 7px; padding: 7px; }
-  }
-</style>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="../">001oh<span>.online</span></a>
-    <a class="home" href="../">← 回首页</a>
-  </header>
-
-  <main class="wrap">
-    <div class="hero">
-      <span class="badge">🎮 小游戏合集</span>
-      <h1>来点 <span>猫猫时间</span></h1>
-      <p>三个纯前端小游戏，完全在浏览器里运行，不联网、不上传数据。</p>
-    </div>
-
-    <nav class="tabs" aria-label="选择游戏">
-      <button class="tab active" data-game="g2048" type="button">2048</button>
-      <button class="tab" data-game="snake" type="button">贪吃蛇</button>
-      <button class="tab" data-game="memory" type="button">猫猫翻牌</button>
+<div class="bg" aria-hidden="true"><div class="grid"></div><div class="orb orb-a"></div><div class="orb orb-b"></div></div>
+<div class="page">
+  <header class="nav">
+    <a class="brand" href="../"><span class="mark"></span><b>001oh</b><small>.online</small></a>
+    <nav class="links" aria-label="导航">
+      <a href="../">首页</a>
+      <a href="#games">游戏</a>
+      <a href="https://github.com/001Oh/001oh-site" target="_blank" rel="noopener">源码 ↗</a>
     </nav>
-
-    <div class="panel">
-      <!-- 2048 -->
+    <div class="status"><span class="dot"></span><span>ARCADE · 03</span></div>
+  </header>
+  <main>
+    <section class="arcade-head">
+      <p class="eyebrow reveal d1">ARCADE<span class="rule"></span>03 GAMES</p>
+      <h1 class="arcade-title reveal d2">猫猫时间<span>/ 游戏厅</span></h1>
+      <p class="lede reveal d3">三个纯前端小游戏，完全在浏览器里运行，不联网、不上传数据。</p>
+    </section>
+    <nav class="tabs reveal d4" id="games" aria-label="选择游戏">
+      <button class="tab active" data-game="g2048" type="button"><i>01</i>2048</button>
+      <button class="tab" data-game="snake" type="button"><i>02</i>贪吃蛇</button>
+      <button class="tab" data-game="memory" type="button"><i>03</i>猫猫翻牌</button>
+    </nav>
+    <div class="panel reveal d5">
       <section id="g2048" class="game active" aria-label="2048">
         <div class="panel-head">
-          <div>
-            <h2>2048</h2>
-            <p class="sub">方向键 / WASD / 滑动棋盘，把相同数字合成，目标 2048。</p>
-          </div>
+          <div><h2>2048</h2><p class="sub">方向键 / WASD / 滑动棋盘，合成相同数字，目标 2048。</p></div>
           <div class="scores">
-            <div class="score"><span>分数</span><b id="score2048">0</b></div>
-            <div class="score"><span>最高</span><b id="best2048">0</b></div>
+            <div class="score"><span>SCORE</span><b id="score2048">0</b></div>
+            <div class="score"><span>BEST</span><b id="best2048">0</b></div>
           </div>
         </div>
         <div class="board-wrap">
@@ -276,22 +59,14 @@
           <button class="dbtn d-right" data-dir="right" type="button" aria-label="右">▶</button>
           <button class="dbtn d-down" data-dir="down" type="button" aria-label="下">▼</button>
         </div>
-        <div class="tools">
-          <button class="btn ghost" id="restart2048" type="button">重开一局</button>
-          <span class="tip">键盘方向键 / WASD 也能玩</span>
-        </div>
+        <div class="tools"><button class="btn ghost" id="restart2048" type="button">重开一局</button><span class="tip">键盘方向键 / WASD 也能玩</span></div>
       </section>
-
-      <!-- Snake -->
       <section id="snake" class="game" aria-label="贪吃蛇">
         <div class="panel-head">
-          <div>
-            <h2>贪吃蛇</h2>
-            <p class="sub">方向键 / WASD / 滑动控制，吃粉色小果子，别撞墙也别咬到自己。</p>
-          </div>
+          <div><h2>贪吃蛇</h2><p class="sub">方向键 / WASD / 滑动控制，吃粉色小果子，别撞墙也别咬到自己。</p></div>
           <div class="scores">
-            <div class="score"><span>分数</span><b id="scoreSnake">0</b></div>
-            <div class="score"><span>最高</span><b id="bestSnake">0</b></div>
+            <div class="score"><span>SCORE</span><b id="scoreSnake">0</b></div>
+            <div class="score"><span>BEST</span><b id="bestSnake">0</b></div>
           </div>
         </div>
         <div class="canvas-wrap">
@@ -310,24 +85,15 @@
           <button class="dbtn d-right" data-sdir="right" type="button" aria-label="右">▶</button>
           <button class="dbtn d-down" data-sdir="down" type="button" aria-label="下">▼</button>
         </div>
-        <div class="tools">
-          <button class="btn ghost" id="pauseSnake" type="button">暂停</button>
-          <button class="btn ghost" id="restartSnake" type="button">重新开始</button>
-          <span class="tip">空格键暂停 / 继续</span>
-        </div>
+        <div class="tools"><button class="btn ghost" id="pauseSnake" type="button">暂停</button><button class="btn ghost" id="restartSnake" type="button">重新开始</button><span class="tip">空格键暂停 / 继续</span></div>
       </section>
-
-      <!-- Memory -->
       <section id="memory" class="game" aria-label="猫猫翻牌">
         <div class="panel-head">
-          <div>
-            <h2>猫猫翻牌</h2>
-            <p class="sub">翻开两张相同的牌就能配对，用最少的步数找齐 8 对。</p>
-          </div>
+          <div><h2>猫猫翻牌</h2><p class="sub">翻开两张相同的牌就能配对，用最少的步数找齐 8 对。</p></div>
           <div class="scores">
-            <div class="score"><span>步数</span><b id="memMoves">0</b></div>
-            <div class="score"><span>配对</span><b id="memPairs">0 / 8</b></div>
-            <div class="score"><span>最佳</span><b id="memBest">-</b></div>
+            <div class="score"><span>MOVES</span><b id="memMoves">0</b></div>
+            <div class="score"><span>PAIRS</span><b id="memPairs">0 / 8</b></div>
+            <div class="score"><span>BEST</span><b id="memBest">-</b></div>
           </div>
         </div>
         <div id="memoryGrid" class="memory-grid"></div>
@@ -335,482 +101,12 @@
           <div id="memoryWinText"></div>
           <button class="btn primary" id="againMemory" type="button">再玩一次</button>
         </div>
-        <div class="tools">
-          <button class="btn ghost" id="restartMemory" type="button">重新洗牌</button>
-          <span class="tip">点一点卡片翻面</span>
-        </div>
+        <div class="tools"><button class="btn ghost" id="restartMemory" type="button">重新洗牌</button><span class="tip">点一点卡片翻面</span></div>
       </section>
     </div>
-
-    <footer>001Oh · <a href="../">001oh.online</a> · 纯前端游戏放在 GitHub Pages 上</footer>
   </main>
-
-<script>
-(function () {
-  'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var activeGame = 'g2048';
-
-  /* ---------------- Tabs ---------------- */
-  var tabs = document.querySelectorAll('.tab');
-  var games = document.querySelectorAll('.game');
-  for (var ti = 0; ti < tabs.length; ti++) {
-    tabs[ti].addEventListener('click', function () {
-      switchGame(this.getAttribute('data-game'));
-    });
-  }
-  function switchGame(id) {
-    activeGame = id;
-    if (window.history && history.replaceState) {
-      try { history.replaceState(null, '', id === 'g2048' ? '#play-2048' : '#play-' + id); } catch (e) {}
-    }
-    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', tabs[i].getAttribute('data-game') === id);
-    for (var j = 0; j < games.length; j++) games[j].classList.toggle('active', games[j].id === id);
-    if (id === 'snake') Snake.activate(); else Snake.deactivate();
-  }
-
-  /* ================= 2048 ================= */
-  var G = { grid: [], score: 0, best: 0, won: false, over: false, blocked: false };
-  try { G.best = parseInt(localStorage.getItem('best2048') || '0', 10) || 0; } catch (e) { G.best = 0; }
-  var boardEl = $('board2048');
-  var tiles2048 = [];
-  for (var i = 0; i < 16; i++) {
-    var d = document.createElement('div');
-    d.className = 'tile';
-    boardEl.appendChild(d);
-    tiles2048.push(d);
-  }
-  var score2048El = $('score2048'), best2048El = $('best2048');
-  var over2048 = $('over2048'), over2048Title = $('over2048Title'), over2048Text = $('over2048Text'), again2048 = $('again2048');
-  var overlay2048Cb = null;
-  again2048.addEventListener('click', function () { if (overlay2048Cb) overlay2048Cb(); });
-
-  function hideOverlay2048() { over2048.classList.add('hidden'); G.blocked = false; overlay2048Cb = null; }
-  function showOverlay2048(title, text, btn, cb) {
-    over2048Title.textContent = title;
-    over2048Text.textContent = text;
-    again2048.textContent = btn;
-    overlay2048Cb = cb;
-    G.blocked = true;
-    over2048.classList.remove('hidden');
-  }
-  function empty2048() {
-    G.grid = [];
-    for (var r = 0; r < 4; r++) G.grid.push([0, 0, 0, 0]);
-  }
-  function spawn2048() {
-    var empty = [];
-    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) if (G.grid[r][c] === 0) empty.push([r, c]);
-    if (!empty.length) return [];
-    var p = empty[Math.floor(Math.random() * empty.length)];
-    G.grid[p[0]][p[1]] = Math.random() < 0.9 ? 2 : 4;
-    return [p[0] * 4 + p[1]];
-  }
-  function render2048(newIdx) {
-    for (var r = 0; r < 4; r++) {
-      for (var c = 0; c < 4; c++) {
-        var idx = r * 4 + c, v = G.grid[r][c], el = tiles2048[idx];
-        el.textContent = v ? String(v) : '';
-        if (v) el.setAttribute('data-v', v > 2048 ? 'big' : String(v));
-        else el.removeAttribute('data-v');
-        el.classList.remove('pop');
-        if (newIdx && newIdx.indexOf(idx) !== -1) {
-          void el.offsetWidth;
-          el.classList.add('pop');
-        }
-      }
-    }
-    score2048El.textContent = String(G.score);
-    best2048El.textContent = String(G.best);
-  }
-  function slideLine(line) {
-    var a = line.filter(function (v) { return v; });
-    var out = [], gained = 0;
-    for (var i = 0; i < a.length; i++) {
-      if (i + 1 < a.length && a[i] === a[i + 1]) {
-        out.push(a[i] * 2);
-        gained += a[i] * 2;
-        i++;
-      } else out.push(a[i]);
-    }
-    while (out.length < 4) out.push(0);
-    return { out: out, gained: gained };
-  }
-  function hasMoves2048() {
-    for (var r = 0; r < 4; r++) {
-      for (var c = 0; c < 4; c++) {
-        var v = G.grid[r][c];
-        if (v === 0) return true;
-        if (r + 1 < 4 && G.grid[r + 1][c] === v) return true;
-        if (c + 1 < 4 && G.grid[r][c + 1] === v) return true;
-      }
-    }
-    return false;
-  }
-  function linesFor2048(dir) {
-    var lines = [], i;
-    if (dir === 'left' || dir === 'right') {
-      for (i = 0; i < 4; i++) {
-        lines.push(dir === 'left'
-          ? [[i, 0], [i, 1], [i, 2], [i, 3]]
-          : [[i, 3], [i, 2], [i, 1], [i, 0]]);
-      }
-    } else {
-      for (i = 0; i < 4; i++) {
-        lines.push(dir === 'up'
-          ? [[0, i], [1, i], [2, i], [3, i]]
-          : [[3, i], [2, i], [1, i], [0, i]]);
-      }
-    }
-    return lines;
-  }
-  function move2048(dir) {
-    if (G.over || G.blocked) return;
-    var lines = linesFor2048(dir), moved = false, gained = 0;
-    for (var l = 0; l < lines.length; l++) {
-      var line = lines[l];
-      var vals = line.map(function (rc) { return G.grid[rc[0]][rc[1]]; });
-      var res = slideLine(vals);
-      for (var k = 0; k < 4; k++) {
-        var r = line[k][0], c = line[k][1];
-        if (G.grid[r][c] !== res.out[k]) moved = true;
-        G.grid[r][c] = res.out[k];
-      }
-      gained += res.gained;
-    }
-    if (!moved) return;
-    G.score += gained;
-    if (G.score > G.best) {
-      G.best = G.score;
-      try { localStorage.setItem('best2048', String(G.best)); } catch (e) {}
-    }
-    var newIdx = spawn2048();
-    render2048(newIdx);
-    var has2048 = false;
-    for (var r2 = 0; r2 < 4; r2++) for (var c2 = 0; c2 < 4; c2++) if (G.grid[r2][c2] >= 2048) has2048 = true;
-    if (!G.won && has2048) {
-      G.won = true;
-      showOverlay2048('🎉 2048 达成喵！', '点击继续挑战更高分，或者重开一局。', '继续挑战', function () { hideOverlay2048(); });
-      return;
-    }
-    if (!hasMoves2048()) {
-      G.over = true;
-      showOverlay2048('喵呜，没位置了', '本局得分 ' + G.score + ' 分。最高 ' + G.best + ' 分。', '再来一局', function () { new2048(); });
-    }
-  }
-  function new2048() {
-    empty2048();
-    G.score = 0; G.won = false; G.over = false;
-    hideOverlay2048();
-    spawn2048(); spawn2048();
-    render2048();
-  }
-  $('restart2048').addEventListener('click', function () { new2048(); boardEl.focus(); });
-  var dpad2048 = document.querySelectorAll('[data-dir]');
-  for (var d2 = 0; d2 < dpad2048.length; d2++) {
-    dpad2048[d2].addEventListener('click', function () { move2048(this.getAttribute('data-dir')); });
-  }
-  var t2048Start = null;
-  boardEl.addEventListener('pointerdown', function (e) { t2048Start = { x: e.clientX, y: e.clientY }; });
-  boardEl.addEventListener('pointerup', function (e) {
-    if (!t2048Start) return;
-    var dx = e.clientX - t2048Start.x, dy = e.clientY - t2048Start.y;
-    t2048Start = null;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
-    move2048(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
-  });
-  new2048();
-
-  /* ================= Snake ================= */
-  var Snake = (function () {
-    var canvas = $('snakeCanvas');
-    var ctx = canvas.getContext('2d');
-    var N = 20, CELL = canvas.width / N;
-    var scoreEl = $('scoreSnake'), bestEl = $('bestSnake');
-    var overEl = $('overSnake'), overText = $('overSnakeText'), againBtn = $('againSnake');
-    var pauseBtn = $('pauseSnake');
-    var st = { snake: [], dir: { x: 1, y: 0 }, queue: [], food: { x: 15, y: 10 }, score: 0, best: 0, state: 'idle', speed: 150, last: 0, raf: 0, active: false };
-    try { st.best = parseInt(localStorage.getItem('bestSnake') || '0', 10) || 0; } catch (e) { st.best = 0; }
-
-    function roundRect(x, y, w, h, r) {
-      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-    function updateScores() { scoreEl.textContent = String(st.score); bestEl.textContent = String(st.best); }
-    function placeFood() {
-      var empty = [];
-      for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
-        var occupied = false;
-        for (var i = 0; i < st.snake.length; i++) if (st.snake[i].x === x && st.snake[i].y === y) { occupied = true; break; }
-        if (!occupied) empty.push({ x: x, y: y });
-      }
-      if (empty.length) st.food = empty[Math.floor(Math.random() * empty.length)];
-    }
-    function draw() {
-      var W = canvas.width;
-      ctx.clearRect(0, 0, W, W);
-      ctx.fillStyle = '#0d141d';
-      ctx.fillRect(0, 0, W, W);
-      ctx.strokeStyle = 'rgba(255,255,255,.035)';
-      ctx.lineWidth = 1;
-      for (var i = 1; i < N; i++) {
-        ctx.beginPath(); ctx.moveTo(i * CELL + .5, 0); ctx.lineTo(i * CELL + .5, W); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(0, i * CELL + .5); ctx.lineTo(W, i * CELL + .5); ctx.stroke();
-      }
-      // food
-      var fx = (st.food.x + .5) * CELL, fy = (st.food.y + .5) * CELL;
-      ctx.fillStyle = '#ff78b7';
-      ctx.beginPath(); ctx.arc(fx, fy, CELL * .32, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,.55)';
-      ctx.beginPath(); ctx.arc(fx - CELL * .1, fy - CELL * .1, CELL * .07, 0, Math.PI * 2); ctx.fill();
-      // snake
-      for (var s = st.snake.length - 1; s >= 0; s--) {
-        var seg = st.snake[s];
-        var pad = 2;
-        ctx.fillStyle = s === 0 ? '#4da3ff' : 'hsl(' + (205 - Math.min(s, 12) * 4) + ', 62%, ' + (58 - Math.min(s, 14) * 1.8) + '%)';
-        roundRect(seg.x * CELL + pad, seg.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, 7);
-        ctx.fill();
-      }
-      if (st.snake.length) {
-        var h = st.snake[0];
-        var hx = (h.x + .5) * CELL, hy = (h.y + .5) * CELL;
-        var ex = st.dir.x * CELL * .15, ey = st.dir.y * CELL * .15;
-        var px = -st.dir.y * CELL * .17, py = st.dir.x * CELL * .17;
-        ctx.fillStyle = '#0b0f14';
-        ctx.beginPath(); ctx.arc(hx + ex + px, hy + ey + py, CELL * .075, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(hx + ex - px, hy + ey - py, CELL * .075, 0, Math.PI * 2); ctx.fill();
-      }
-      if (st.state === 'paused') {
-        ctx.fillStyle = 'rgba(8,12,18,.62)';
-        ctx.fillRect(0, 0, W, W);
-        ctx.fillStyle = '#e6edf3';
-        ctx.font = '700 30px "Segoe UI", "Microsoft YaHei", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('暂停中 · 按空格继续', W / 2, W / 2);
-      }
-    }
-    function tick(ts) {
-      if (!st.active) return;
-      st.raf = requestAnimationFrame(tick);
-      if (st.state !== 'running') return;
-      if (!st.last) st.last = ts;
-      if (ts - st.last >= st.speed) {
-        st.last = ts;
-        step();
-        draw();
-      }
-    }
-    function step() {
-      if (st.queue.length) {
-        var nd = st.queue.shift();
-        if (!(nd.x === -st.dir.x && nd.y === -st.dir.y)) st.dir = nd;
-      }
-      var head = { x: st.snake[0].x + st.dir.x, y: st.snake[0].y + st.dir.y };
-      var hitWall = head.x < 0 || head.x >= N || head.y < 0 || head.y >= N;
-      var hitSelf = false;
-      for (var i = 0; i < st.snake.length; i++) if (st.snake[i].x === head.x && st.snake[i].y === head.y) { hitSelf = true; break; }
-      if (hitWall || hitSelf) { gameOver(); return; }
-      st.snake.unshift(head);
-      if (head.x === st.food.x && head.y === st.food.y) {
-        st.score++;
-        if (st.score > st.best) {
-          st.best = st.score;
-          try { localStorage.setItem('bestSnake', String(st.best)); } catch (e) {}
-        }
-        st.speed = Math.max(80, 150 - st.score * 4);
-        updateScores();
-        placeFood();
-      } else {
-        st.snake.pop();
-      }
-    }
-    function gameOver() {
-      st.state = 'over';
-      draw();
-      overText.textContent = '本局吃了 ' + st.score + ' 口，最高 ' + st.best + ' 分。';
-      overEl.classList.remove('hidden');
-      pauseBtn.textContent = '暂停';
-    }
-    function newGame() {
-      st.snake = [{ x: 8, y: 10 }, { x: 7, y: 10 }, { x: 6, y: 10 }];
-      st.dir = { x: 1, y: 0 };
-      st.queue = [];
-      st.score = 0;
-      st.speed = 150;
-      st.state = 'running';
-      st.last = 0;
-      overEl.classList.add('hidden');
-      pauseBtn.textContent = '暂停';
-      placeFood();
-      updateScores();
-      draw();
-    }
-    function setDir(dx, dy) {
-      if (st.state === 'over' || st.state === 'idle') return;
-      if (st.state === 'paused') { st.state = 'running'; pauseBtn.textContent = '暂停'; st.last = 0; }
-      var ref = st.queue.length ? st.queue[st.queue.length - 1] : st.dir;
-      if (dx === -ref.x && dy === -ref.y) return;
-      if (dx === ref.x && dy === ref.y) return;
-      if (st.queue.length < 2) st.queue.push({ x: dx, y: dy });
-    }
-    function togglePause() {
-      if (st.state === 'running') { st.state = 'paused'; pauseBtn.textContent = '继续'; draw(); }
-      else if (st.state === 'paused') { st.state = 'running'; pauseBtn.textContent = '暂停'; st.last = 0; draw(); }
-    }
-    againBtn.addEventListener('click', function () { newGame(); });
-    $('restartSnake').addEventListener('click', function () { newGame(); });
-    pauseBtn.addEventListener('click', function () { togglePause(); });
-    var sBtns = document.querySelectorAll('[data-sdir]');
-    for (var k = 0; k < sBtns.length; k++) {
-      sBtns[k].addEventListener('click', function () {
-        var d = this.getAttribute('data-sdir');
-        if (d === 'up') setDir(0, -1);
-        else if (d === 'down') setDir(0, 1);
-        else if (d === 'left') setDir(-1, 0);
-        else setDir(1, 0);
-      });
-    }
-    var sw = null;
-    canvas.addEventListener('pointerdown', function (e) { sw = { x: e.clientX, y: e.clientY }; });
-    canvas.addEventListener('pointerup', function (e) {
-      if (!sw) return;
-      var dx = e.clientX - sw.x, dy = e.clientY - sw.y;
-      sw = null;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
-      if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0);
-      else setDir(0, dy > 0 ? 1 : -1);
-    });
-    function activate() {
-      st.active = true;
-      cancelAnimationFrame(st.raf);
-      if (st.state === 'idle' || st.state === 'over') newGame();
-      else if (st.state === 'paused') { st.state = 'running'; pauseBtn.textContent = '暂停'; }
-      st.last = 0;
-      draw();
-      st.raf = requestAnimationFrame(tick);
-    }
-    function deactivate() {
-      st.active = false;
-      cancelAnimationFrame(st.raf);
-      if (st.state === 'running') { st.state = 'paused'; pauseBtn.textContent = '继续'; }
-    }
-    draw();
-    return {
-      activate: activate,
-      deactivate: deactivate,
-      setDir: setDir,
-      togglePause: togglePause,
-      isActive: function () { return st.active; }
-    };
-  })();
-
-  /* ================= Memory ================= */
-  var MEM_EMOJIS = ['🐱', '🐟', '🐾', '🧶', '🐶', '🐰', '🦊', '🐼'];
-  var memGrid = $('memoryGrid'), memMovesEl = $('memMoves'), memPairsEl = $('memPairs'), memBestEl = $('memBest');
-  var memWin = $('memoryWin'), memWinText = $('memoryWinText');
-  var mem = { first: null, lock: false, moves: 0, matched: 0, best: 0, timer: null };
-  try { mem.best = parseInt(localStorage.getItem('bestMemory') || '0', 10) || 0; } catch (e) { mem.best = 0; }
-  function updateMemStatus() {
-    memMovesEl.textContent = String(mem.moves);
-    memPairsEl.textContent = mem.matched + ' / ' + MEM_EMOJIS.length;
-    memBestEl.textContent = mem.best ? String(mem.best) : '-';
-  }
-  function flipMemory(btn) {
-    if (mem.lock || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
-    btn.classList.add('flipped');
-    if (!mem.first) { mem.first = btn; return; }
-    var a = mem.first, b = btn;
-    mem.first = null;
-    mem.moves++;
-    updateMemStatus();
-    if (a.getAttribute('data-emo') === b.getAttribute('data-emo')) {
-      a.classList.add('matched');
-      b.classList.add('matched');
-      mem.matched++;
-      updateMemStatus();
-      if (mem.matched === MEM_EMOJIS.length) {
-        if (!mem.best || mem.moves < mem.best) {
-          mem.best = mem.moves;
-          try { localStorage.setItem('bestMemory', String(mem.best)); } catch (e) {}
-        }
-        updateMemStatus();
-        memWinText.textContent = '🎉 全部配对成功喵！你用了 ' + mem.moves + ' 步。';
-        memWin.classList.remove('hidden');
-      }
-    } else {
-      mem.lock = true;
-      setTimeout(function () {
-        a.classList.remove('flipped');
-        b.classList.remove('flipped');
-        mem.lock = false;
-      }, 780);
-    }
-  }
-  function newMemory() {
-    if (mem.timer) { clearTimeout(mem.timer); mem.timer = null; }
-    mem.first = null; mem.lock = false; mem.moves = 0; mem.matched = 0;
-    memWin.classList.add('hidden');
-    var deck = MEM_EMOJIS.concat(MEM_EMOJIS);
-    for (var i = deck.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = deck[i]; deck[i] = deck[j]; deck[j] = t;
-    }
-    memGrid.innerHTML = '';
-    for (var k = 0; k < deck.length; k++) {
-      (function (emo) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'mcard';
-        btn.setAttribute('data-emo', emo);
-        btn.setAttribute('aria-label', '翻开卡片');
-        var inner = document.createElement('span');
-        inner.className = 'mcard-inner';
-        var front = document.createElement('span');
-        front.className = 'mcard-face mcard-front';
-        front.textContent = '?';
-        var back = document.createElement('span');
-        back.className = 'mcard-face mcard-back';
-        back.textContent = emo;
-        inner.appendChild(front);
-        inner.appendChild(back);
-        btn.appendChild(inner);
-        btn.addEventListener('click', function () { flipMemory(btn); });
-        memGrid.appendChild(btn);
-      })(deck[k]);
-    }
-    updateMemStatus();
-  }
-  $('restartMemory').addEventListener('click', newMemory);
-  $('againMemory').addEventListener('click', newMemory);
-  newMemory();
-
-  /* ---------------- Deep link hash ---------------- */
-  var startGame = location.hash === '#play-snake' ? 'snake' : (location.hash === '#play-memory' ? 'memory' : 'g2048');
-  if (startGame !== 'g2048') { switchGame(startGame); }
-  else { try { history.replaceState(null, '', '#play-2048'); } catch (e) {} }
-
-  /* ================= Keyboard ================= */
-  document.addEventListener('keydown', function (e) {
-    var k = e.key;
-    if (activeGame === 'g2048') {
-      var map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'left', d: 'right', w: 'up', s: 'down', A: 'left', D: 'right', W: 'up', S: 'down' };
-      if (map[k]) { e.preventDefault(); move2048(map[k]); }
-    } else if (activeGame === 'snake') {
-      if (k === 'ArrowUp' || k === 'w' || k === 'W') { e.preventDefault(); Snake.setDir(0, -1); }
-      else if (k === 'ArrowDown' || k === 's' || k === 'S') { e.preventDefault(); Snake.setDir(0, 1); }
-      else if (k === 'ArrowLeft' || k === 'a' || k === 'A') { e.preventDefault(); Snake.setDir(-1, 0); }
-      else if (k === 'ArrowRight' || k === 'd' || k === 'D') { e.preventDefault(); Snake.setDir(1, 0); }
-      else if (k === ' ' || k === 'Spacebar') { e.preventDefault(); Snake.togglePause(); }
-    }
-  });
-})();
-</script>
+  <footer><span>001Oh · 001oh.online</span><span>纯前端游戏 · 本地运行 · 无上传</span></footer>
+</div>
+<script src="games.js"></script>
 </body>
 </html>
