@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>001oh.online</title>
 <link rel="canonical" href="https://001oh.online/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
 <script>if (location.protocol === 'http:') { location.replace('https://' + location.host + location.pathname + location.search); }</script>
 <style>
   :root {
@@ -14,6 +15,8 @@
     --text: #e6edf3;
     --muted: #8b98a5;
     --accent: #4da3ff;
+    --mint: #20c997;
+    --pink: #ff78b7;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
@@ -70,6 +73,34 @@
     font-size: 15px;
     line-height: 1.75;
   }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: #151d28;
+    transition: transform .12s ease, border-color .12s ease, background .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: #33475c; }
+  .btn.primary {
+    background: linear-gradient(135deg, #4da3ff, #7c5cff);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(77,163,255,.25);
+  }
+  .btn.primary:hover { background: linear-gradient(135deg, #63b0ff, #8f72ff); }
   .bar {
     margin-top: 30px;
     padding-top: 20px;
@@ -87,9 +118,13 @@
 </head>
 <body>
   <main class="card">
-    <div class="badge"><span class="dot"></span>本站运行于本机</div>
+    <div class="badge"><span class="dot"></span>本站运行于本机 · 镜像托管于 GitHub Pages</div>
     <h1>001oh<span>.online</span></h1>
     <p>看到变猫娘喵。</p>
+    <div class="actions">
+      <a class="btn primary" href="games/">🎮 来玩小游戏</a>
+      <a class="btn" href="https://github.com/001Oh/001oh-site" target="_blank" rel="noopener">⌨ GitHub 源码</a>
+    </div>
     <div class="bar">
       <div>状态：<b>本地服务运行中</b></div>
       <div>协议：<a href="https://001oh.online">HTTPS</a></div>
