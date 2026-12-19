@@ -1,0 +1,13 @@
+/* 001Oh.Online — Dynamic hourglass clock device */
+:root { --hg-line: #44545b; }
+html[data-theme="light"] { --hg-line: #9DB7BE; }
+.hourglass { padding: clamp(46px, 8vh, 88px) 0 clamp(38px, 6vh, 64px); border-top: 1px solid var(--line-soft); scroll-margin-top: 72px; }
+.hourglass-head { text-align: center; }
+.hourglass-head .kicker { justify-content: center; }
+.hourglass-head h2 { margin-top: 13px; }
+.hourglass-stage { display: flex; justify-content: center; margin-top: clamp(10px, 2.2vh, 24px); }
+.hourglass-canvas { display: block; width: min(100%, 450px); height: auto; aspect-ratio: 500 / 490; }
+@media (max-width: 640px) {
+  .hourglass { padding-top: 40px; }
+  .hourglass-canvas { width: min(100%, 360px); }
+}
