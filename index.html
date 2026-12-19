@@ -4,132 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>001oh.online</title>
+<meta name="description" content="001oh.online — 放点小游戏，偶尔发出猫叫。">
+<meta name="theme-color" content="#05070c">
 <link rel="canonical" href="https://001oh.online/">
+<link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
 <script>if (location.protocol === 'http:') { location.replace('https://' + location.host + location.pathname + location.search); }</script>
-<style>
-  :root {
-    --bg: #0b0f14;
-    --panel: #121821;
-    --line: #1f2a36;
-    --text: #e6edf3;
-    --muted: #8b98a5;
-    --accent: #4da3ff;
-    --mint: #20c997;
-    --pink: #ff78b7;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body {
-    font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-    background:
-      radial-gradient(900px 480px at 15% -10%, rgba(77,163,255,.16), transparent 60%),
-      radial-gradient(700px 420px at 100% 110%, rgba(32,201,151,.10), transparent 60%),
-      var(--bg);
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 24px;
-  }
-  .card {
-    width: 100%;
-    max-width: 640px;
-    background: rgba(18, 24, 33, .82);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 44px 40px;
-    box-shadow: 0 24px 80px rgba(0,0,0,.45);
-  }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 6px 12px;
-    margin-bottom: 22px;
-  }
-  .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #20c997;
-    box-shadow: 0 0 0 4px rgba(32,201,151,.14);
-  }
-  h1 {
-    font-size: clamp(28px, 5vw, 42px);
-    font-weight: 650;
-    letter-spacing: -.02em;
-    line-height: 1.15;
-  }
-  h1 span { color: var(--accent); }
-  p {
-    margin-top: 14px;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.75;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 26px;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 18px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid var(--line);
-    color: var(--text);
-    background: #151d28;
-    transition: transform .12s ease, border-color .12s ease, background .12s ease;
-  }
-  .btn:hover { transform: translateY(-1px); border-color: #33475c; }
-  .btn.primary {
-    background: linear-gradient(135deg, #4da3ff, #7c5cff);
-    border-color: transparent;
-    color: #fff;
-    box-shadow: 0 10px 24px rgba(77,163,255,.25);
-  }
-  .btn.primary:hover { background: linear-gradient(135deg, #63b0ff, #8f72ff); }
-  .bar {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 22px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .bar b { color: var(--text); font-weight: 500; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-</style>
 </head>
 <body>
-  <main class="card">
-    <div class="badge"><span class="dot"></span>本站运行于本机 · 镜像托管于 GitHub Pages</div>
-    <h1>001oh<span>.online</span></h1>
-    <p>看到变猫娘喵。</p>
-    <div class="actions">
-      <a class="btn primary" href="games/index.html">🎮 来玩小游戏</a>
-      <a class="btn" href="https://github.com/001Oh/001oh-site" target="_blank" rel="noopener">⌨ GitHub 源码</a>
-    </div>
-    <div class="bar">
-      <div>状态：<b>本地服务运行中</b></div>
-      <div>协议：<a href="https://001oh.online">HTTPS</a></div>
-      <div>更新时间：<b>2026-12-19</b></div>
-    </div>
+<div class="bg" aria-hidden="true"><div class="grid"></div><div class="orb orb-a"></div><div class="orb orb-b"></div></div>
+<div class="page">
+  <header class="nav">
+    <a class="brand" href="./" aria-label="001oh.online">
+      <span class="mark" aria-hidden="true"></span>
+      <b>001oh</b><small>.online</small>
+    </a>
+    <nav class="links" aria-label="主导航">
+      <a href="#modules">站点</a>
+      <a class="keep" href="games/index.html">小游戏</a>
+      <a href="https://github.com/001Oh/001oh-site" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="status"><span class="dot"></span><span>ONLINE</span></div>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow reveal d1">PERSONAL SPACE<span class="rule"></span>EST. 2026 / 001</p>
+      <h1 class="reveal d2"><span class="grad">001oh</span><span class="dim">.online</span></h1>
+      <p class="tagline reveal d3">看到变猫娘喵。</p>
+      <p class="lede reveal d3">一个安静的个人空间，放点小游戏，记录偶尔的折腾与猫叫。不喧哗，但一直在运行。</p>
+      <div class="cta reveal d4">
+        <a class="btn primary" href="games/index.html">进入小游戏 <span class="arrow">→</span></a>
+        <a class="btn" href="https://github.com/001Oh/001oh-site" target="_blank" rel="noopener">GitHub 源码 <span class="arrow">↗</span></a>
+      </div>
+    </section>
+    <section id="modules" class="modules">
+      <p class="section-head">INDEX / MODULES</p>
+      <div class="cards">
+        <a class="card featured reveal d4" href="games/index.html">
+          <span class="idx">01 / ARCADE</span>
+          <h2>小游戏</h2>
+          <p>2048、贪吃蛇、猫猫翻牌。纯前端运行，不上传数据。</p>
+          <span class="go">进入游戏厅 <span>→</span></span>
+        </a>
+        <a class="card reveal d5" href="https://001Oh.github.io/001oh-mirror/" target="_blank" rel="noopener">
+          <span class="idx">02 / MIRROR</span>
+          <h2>镜像入口</h2>
+          <p>国内直连的备用地址，内容与主站保持同步。</p>
+          <span class="go">打开镜像 <span>↗</span></span>
+        </a>
+        <a class="card reveal d5" href="https://github.com/001Oh/001oh-site" target="_blank" rel="noopener">
+          <span class="idx">03 / SOURCE</span>
+          <h2>关于本站</h2>
+          <p>静态托管于 GitHub Pages，没有后端，也没有多余的脚本。</p>
+          <span class="go">GitHub 仓库 <span>↗</span></span>
+        </a>
+      </div>
+    </section>
   </main>
+  <footer><span>© 2026 001oh.online</span><span>HTTPS · GITHUB PAGES</span></footer>
+</div>
 </body>
 </html>
